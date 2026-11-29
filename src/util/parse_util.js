@@ -21,5 +21,5 @@ export function parseCoordinate(text) {
   if (lat < -90 || lat > 90 || lng < -180 || lng > 180) {
     return null;
   }
-  return { lat, lng };
+  return { latitude: lat, longitude: lng };
 }

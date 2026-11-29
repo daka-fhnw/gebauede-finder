@@ -3,13 +3,19 @@ import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import { useMemo } from "react";
 import { mergeObjectsByFilename } from "../util/object_util";
+import { calculateDistancesKm } from "../util/geo_util";
 
 export default function Inspection({ images, data, results }) {
   const merged = useMemo(() => {
     const imageData = mergeObjectsByFilename(images, data).filter(
       (entry) => entry.dataURL != null,
     );
-    return mergeObjectsByFilename(imageData, results);
+    if (results.length) {
+      const resultData = mergeObjectsByFilename(imageData, results);
+      return calculateDistancesKm(resultData);
+    } else {
+      return imageData;
+    }
   }, [images, data, results]);
   const handleDownload = () => {
     const json = JSON.stringify(
@@ -67,8 +73,8 @@ export default function Inspection({ images, data, results }) {
                       </div>
                       <div>
                         <span className="fw-bold">Koordinaten: </span>
-                        {entry.data?.coordinate?.lat},{" "}
-                        {entry.data?.coordinate?.lng}
+                        {entry.data?.coordinate &&
+                          `${entry.data.coordinate.latitude}, ${entry.data.coordinate.longitude}`}
                       </div>
                     </div>
                     <h3>API</h3>
@@ -100,8 +106,13 @@ export default function Inspection({ images, data, results }) {
                       </div>
                       <div>
                         <span className="fw-bold">Koordinaten: </span>
-                        {entry.result?.coordinate?.lat},{" "}
-                        {entry.result?.coordinate?.lng}
+                        {entry.result?.coordinate &&
+                          `${entry.result.coordinate.latitude}, ${entry.result.coordinate.longitude}`}
+                      </div>
+                      <div>
+                        <span className="fw-bold">Abweichung: </span>
+                        {entry.result?.coordinateDeviationKm != null &&
+                          `${entry.result.coordinateDeviationKm} km`}
                       </div>
                       <div>
                         <span className="fw-bold">Konfidenz: </span>

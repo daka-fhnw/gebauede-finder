@@ -28,8 +28,8 @@ export default function Data({ setData, setResults }) {
       [nameHeader]: "data.name",
       [countryHeader]: "data.country",
       [localityHeader]: "data.locality",
-      [latitudeHeader]: "data.coordinate.lat",
-      [longitudeHeader]: "data.coordinate.lng",
+      [latitudeHeader]: "data.coordinate.latitude",
+      [longitudeHeader]: "data.coordinate.longitude",
     };
     if (dataFile) {
       Papa.parse(dataFile, {
