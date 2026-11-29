@@ -1,5 +1,3 @@
-import "./App.css";
-import "bootstrap/dist/css/bootstrap.min.css";
 import Container from "react-bootstrap/Container";
 import Header from "./comps/Header";
 import Images from "./comps/Images";
