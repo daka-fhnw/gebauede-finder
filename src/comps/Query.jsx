@@ -128,7 +128,7 @@ export default function Query({ images, setResults }) {
           <Form.Group controlId="formApiKey" className="mb-3">
             <Form.Label>API-Key (optional)</Form.Label>
             <Form.Control
-              type="text"
+              type="password"
               value={apiKey}
               onChange={(event) => setApiKey(event.target.value)}
               disabled={loading}
