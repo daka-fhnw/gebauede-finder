@@ -1,10 +1,23 @@
-export function sendApiQuery(baseUrl, model, apiKey, prompt, imgDataUrl) {
+export function sendApiQuery(
+  baseUrl,
+  proxyUrl,
+  apiKey,
+  model,
+  prompt,
+  imgDataUrl,
+  temperature,
+  maxTokens,
+) {
   const headers = { "Content-Type": "application/json" };
   if (apiKey.trim()) {
     headers.Authorization = `Bearer ${apiKey.trim()}`;
   }
-  const url = `${baseUrl.trim().replace(/\/+$/, "")}/chat/completions`;
-  return fetch(url, {
+  const apiUrl = `${baseUrl.trim().replace(/\/+$/, "")}/chat/completions`;
+  const requestUrl = (proxyUrl ? proxyUrl : apiUrl);
+  if (proxyUrl) {
+    headers["X-Target-URL"] = apiUrl;
+  }
+  return fetch(requestUrl, {
     method: "POST",
     headers,
     body: JSON.stringify({
@@ -18,8 +31,8 @@ export function sendApiQuery(baseUrl, model, apiKey, prompt, imgDataUrl) {
           ],
         },
       ],
-      temperature: 0.7,
-      //max_tokens: 1000,
+      temperature: temperature,
+      max_tokens: maxTokens,
       stream: false,
     }),
   });

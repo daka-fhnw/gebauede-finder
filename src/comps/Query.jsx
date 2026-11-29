@@ -18,8 +18,11 @@ const DEFAULT_PROMPT = `Antwort in Klartext ohne Formatierungen. Die nachfolgend
 
 export default function Query({ images, setResults }) {
   const [baseUrl, setBaseUrl] = useState("http://localhost:1235/v1");
-  const [model, setModel] = useState("pixtral-12b");
+  const [proxyUrl, setProxyUrl] = useState("");
   const [apiKey, setApiKey] = useState("");
+  const [model, setModel] = useState("pixtral-12b");
+  const [temperature, setTemperature] = useState(0.7);
+  const [maxTokens, setMaxTokens] = useState(1000);
   const [prompt, setPrompt] = useState(DEFAULT_PROMPT);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState([]);
@@ -33,19 +36,18 @@ export default function Query({ images, setResults }) {
     try {
       if (images.length) {
         const newResults = [];
-        const headers = { "Content-Type": "application/json" };
-        if (apiKey.trim()) {
-          headers.Authorization = `Bearer ${apiKey.trim()}`;
-        }
         let successCount = 0;
         for (const image of images) {
           try {
             const response = await sendApiQuery(
               baseUrl,
-              model,
+              proxyUrl,
               apiKey,
+              model,
               prompt,
               image.dataURL,
+              temperature,
+              maxTokens,
             );
             if (!response.ok) {
               throw new Error(
@@ -112,12 +114,12 @@ export default function Query({ images, setResults }) {
           </Form.Group>
         </Col>
         <Col xs={12} md={6} lg={4}>
-          <Form.Group controlId="formModel" className="mb-3">
-            <Form.Label>KI-Modell</Form.Label>
+          <Form.Group controlId="formProxyURL" className="mb-3">
+            <Form.Label>Proxy-URL (optional)</Form.Label>
             <Form.Control
               type="text"
-              value={model}
-              onChange={(event) => setModel(event.target.value)}
+              value={proxyUrl}
+              onChange={(event) => setProxyUrl(event.target.value)}
               disabled={loading}
             />
           </Form.Group>
@@ -129,6 +131,50 @@ export default function Query({ images, setResults }) {
               type="text"
               value={apiKey}
               onChange={(event) => setApiKey(event.target.value)}
+              disabled={loading}
+            />
+          </Form.Group>
+        </Col>
+        <Col xs={12} md={6} lg={4}>
+          <Form.Group controlId="formModel" className="mb-3">
+            <Form.Label>KI-Modell</Form.Label>
+            <Form.Control
+              type="text"
+              value={model}
+              onChange={(event) => setModel(event.target.value)}
+              disabled={loading}
+            />
+          </Form.Group>
+        </Col>
+        <Col xs={12} md={6} lg={4}>
+          <Form.Group controlId="formTemperature" className="mb-3">
+            <Form.Label>Temperature</Form.Label>
+            <Row>
+              <Col className="col-auto">
+                <span>{temperature}</span>
+              </Col>
+              <Col>
+                <Form.Range
+                  min={0}
+                  max={2}
+                  step={0.1}
+                  value={temperature}
+                  onChange={(event) =>
+                    setTemperature(parseFloat(event.target.value))
+                  }
+                  disabled={loading}
+                />
+              </Col>
+            </Row>
+          </Form.Group>
+        </Col>
+        <Col xs={12} md={6} lg={4}>
+          <Form.Group controlId="formMaxTokens" className="mb-3">
+            <Form.Label>Max Tokens</Form.Label>
+            <Form.Control
+              type="number"
+              value={maxTokens}
+              onChange={(event) => setMaxTokens(parseInt(event.target.value))}
               disabled={loading}
             />
           </Form.Group>

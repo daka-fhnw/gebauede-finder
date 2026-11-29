@@ -80,7 +80,7 @@ export default function Images({ setImages, setResults }) {
             <Form.Control
               type="number"
               value={widthPx}
-              onChange={(event) => setWidthPx(event.target.value)}
+              onChange={(event) => setWidthPx(parseInt(event.target.value))}
               disabled={loading}
             />
           </Form.Group>
