@@ -22,7 +22,7 @@ export default function Query({ images, setResults }) {
   const [apiKey, setApiKey] = useState("");
   const [model, setModel] = useState("pixtral-12b");
   const [temperature, setTemperature] = useState(0.7);
-  const [maxTokens, setMaxTokens] = useState(1000);
+  const [maxTokens, setMaxTokens] = useState(10000);
   const [prompt, setPrompt] = useState(DEFAULT_PROMPT);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState([]);
