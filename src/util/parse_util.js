@@ -1,7 +1,7 @@
 export function parseLineAttributes(text) {
   const result = {};
   for (const line of text.split(/\r?\n/)) {
-    const match = line.match(/^\s*([^:]+?)\s*:\s*(.*?)\s*$/);
+    const match = line.match(/^\s*-?\s*([^:]+?)\s*:\s*(.*?)\s*$/);
     if (match) {
       const [, name, value] = match;
       result[name] = value;
